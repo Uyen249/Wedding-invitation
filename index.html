@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Cưới Hữu Hoàng & Thanh Uyên</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Parisienne&family=Alex+Brush&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            background: #1a1a1a;
+        }
+
+        .container {
+            width: 100%;
+            background: #f8f8f8;
+        }
+
+        /* Section styles */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .save-the-date {
+            font-size: 4rem;
+            font-family: 'Parisienne', 'Dancing Script', cursive;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .wedding-date-hero {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Invitation Section */
+        .invitation {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .invitation-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .wedding-title {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #8b4545;
+            margin-bottom: 50px;
+            letter-spacing: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .wedding-icon {
+            font-size: 2.5rem;
+        }
+
+        .family-info-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .family-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 400px;
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .family-title {
+            font-size: 1.8rem;
+            color: #8b7355;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .family-details {
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #333;
+        }
+
+        .family-details p {
+            margin-bottom: 10px;
+        }
+
+        .family-details strong {
+            color: #8b7355;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 50px;
+        }
+
+        .family-address {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-style: italic;
+            color: #666;
+        }
+
+        .couple-names {
+            font-family: 'Parisienne', 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #8b7355;
+            margin: 40px 0;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        .invitation-text {
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #333;
+            margin: 40px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .guest-name {
+            font-weight: 700;
+            color: #8b7355;
+            font-size: 1.8rem;
+            border-bottom: 2px dotted #8b7355;
+            display: inline-block;
+            padding: 0 20px;
+            margin: 0 10px;
+        }
+
+        .event-time-info {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #333;
+            margin: 40px 0;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .time-highlight {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #8b7355;
+            margin: 10px 0;
+        }
+
+        .lunar-date {
+            font-style: italic;
+            color: #666;
+            font-size: 1.2rem;
+            margin: 5px 0 20px 0;
+        }
+
+        .venue-highlight {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #8b7355;
+            margin: 10px 0;
+        }
+
+        /* Event Details Section */
+        .event-details {
+            background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)),
+                        url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200') center/cover;
+            padding: 80px 20px;
+        }
+
+        .event-content {
+            max-width: 700px;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .event-title {
+            font-size: 2.5rem;
+            color: #8b7355;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .event-info {
+            font-size: 1.4rem;
+            line-height: 2.5;
+            color: #333;
+        }
+
+        .event-info strong {
+            color: #8b7355;
+            font-size: 1.6rem;
+            display: block;
+            margin-top: 20px;
+        }
+
+        /* Calendar Section */
+        .calendar-section {
+            background: #f8f8f8;
+            padding: 80px 20px;
+        }
+
+        .calendar-content {
+            max-width: 1000px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .calendar-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .calendar-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .calendar {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-size: 2rem;
+            color: #8b7355;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            color: #333;
+        }
+
+        .calendar-day.header {
+            font-weight: 700;
+            color: #8b7355;
+        }
+
+        .calendar-day.special {
+            background: #ff69b4;
+            color: white;
+            font-weight: 700;
+            position: relative;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .calendar-day.special::after {
+            content: '❤️';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.5rem;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* RSVP Section */
+        .rsvp {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .rsvp-content {
+            max-width: 700px;
+        }
+
+        .rsvp-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Parisienne', 'Dancing Script', cursive;
+        }
+
+        .rsvp-form {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .rsvp-form iframe {
+            display: block;
+            border: none;
+        }
+
+        .thank-you-message {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .map-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .map-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Wishes Section */
+        .wishes-section {
+            background: #f8f8f8;
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wishes-title {
+            font-size: 2.5rem;
+            text-align: center;
+            color: #8b7355;
+            margin-bottom: 40px;
+        }
+
+        .wish-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        .wish-name {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .wish-message {
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .wish-status {
+            margin-top: 10px;
+            padding: 5px 15px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: inline-block;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Thank You Section */
+        .thankyou {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200') center/cover;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .thankyou-content {
+            max-width: 800px;
+        }
+
+        .thankyou-text {
+            font-size: 6rem;
+            font-family: 'Parisienne', 'Dancing Script', cursive;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .thankyou-subtitle {
+            font-size: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-icon {
+            font-size: 24px;
+        }
+
+        .music-control.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 350px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .admin-panel h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+            font-size: 1.3rem;
+        }
+
+        .admin-panel input,
+        .admin-panel textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .admin-panel button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .admin-panel button:hover {
+            background: #764ba2;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .save-the-date {
+                font-size: 2.5rem;
+            }
+
+            .wedding-date-hero {
+                font-size: 2rem;
+            }
+
+            .couple-names {
+                font-size: 2.2rem;
+                white-space: normal;
+            }
+
+            .invitation-text {
+                font-size: 1.2rem;
+            }
+
+            .calendar-content {
+                flex-direction: column;
+            }
+
+            .admin-panel {
+                left: 10px;
+                right: 10px;
+                max-width: calc(100% - 20px);
+            }
+
+            .thankyou-text {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Admin Panel -->
+        <div class="admin-panel">
+            <h3>🎨 Customize Thiệp Cưới</h3>
+            
+            <h4 style="margin-top: 20px; color: #8b7355;">👨‍👩‍👦 Thông tin gia đình</h4>
+            <input type="text" id="groomFatherName" placeholder="Ông nhà trai" value="Bùi Hữu Cao">
+            <input type="text" id="groomMotherName" placeholder="Bà nhà trai" value="Nguyễn Thị Minh Ngọc">
+            <textarea id="groomAddress" placeholder="Địa chỉ nhà trai" rows="2">Khu 8 - Tứ Xã - Lâm Thao - Phú Thọ</textarea>
+            
+            <input type="text" id="brideFatherName" placeholder="Ông nhà gái" value="Tạ Quang Huy">
+            <input type="text" id="brideMotherName" placeholder="Bà nhà gái" value="Dương Thị Thúy">
+            <textarea id="brideAddress" placeholder="Địa chỉ nhà gái" rows="2">Khu 6 - Hà Lương - Hạ Hòa - Phú Thọ</textarea>
+            
+            <h4 style="margin-top: 20px; color: #8b7355;">💑 Thông tin khách mời</h4>
+            <input type="text" id="guestName" placeholder="Tên khách mời" value="Anh Tuấn">
+            
+            <h4 style="margin-top: 20px; color: #8b7355;">📅 Thông tin tiệc cưới</h4>
+            <input type="text" id="weddingTime" placeholder="Thời gian (VD: 18:00)" value="10 giờ 30 phút">
+            <input type="text" id="weddingDate" placeholder="Ngày cưới (VD: Chủ Nhật, 28.12.2025)" value="Chủ Nhật, 28.12.2025">
+            <input type="text" id="eventTimeDetail" placeholder="Chi tiết thời gian đầy đủ" value="11 GIỜ 00 NGÀY 28 THÁNG 12 NĂM 2025">
+            <input type="text" id="lunarDate" placeholder="Ngày âm lịch" value="(TỨC NGÀY 09 THÁNG 11 NĂM ẤT TỴ)">
+            <textarea id="weddingVenue" placeholder="Địa điểm" rows="2">Nhà hàng Sông Hồng Thủ Đô, Tứ Xã, Lâm Thao, Phú Thọ</textarea>
+            <input type="text" id="venueDetail" placeholder="Tên địa điểm chi tiết" value="NHÀ HÀNG SÔNG HỒNG THỦ ĐÔ">
+            <input type="text" id="venueAddress" placeholder="Địa chỉ chi tiết" value="TỨ XÃ - LÂM THAO - PHÚ THỌ">
+            <input type="text" id="mapLink" placeholder="Google Maps Link" value="https://maps.app.goo.gl/ojoZWGjJr6WTd9rx8">
+            
+            <button onclick="updateInvitation()">Cập Nhật Thiệp</button>
+            <button onclick="toggleAdmin()">Ẩn/Hiện Panel</button>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero visible">
+            <div class="hero-content">
+                <div class="save-the-date">Save the Date</div>
+                <div class="wedding-date-hero">28 - 12 - 2025</div>
+            </div>
+        </section>
+
+        <!-- Invitation Section -->
+        <section class="invitation">
+            <div class="invitation-content">
+                <!-- Wedding Title -->
+                <div class="wedding-title">
+                    <span class="wedding-text">WEDDING</span>
+                    <span class="wedding-icon">🤝</span>
+                </div>
+
+                <!-- Family Info -->
+                <div class="family-info-container">
+                    <div class="family-card groom-family">
+                        <h3 class="family-title">Nhà Trai 🎩</h3>
+                        <div class="family-details">
+                            <p><strong>Ông:</strong> <span id="groomFatherName">Bùi Hữu Cao</span></p>
+                            <p><strong>Bà:</strong> <span id="groomMotherName">Nguyễn Thị Minh Ngọc</span></p>
+                            <p class="family-address" id="groomAddress">Khu 8 - Tứ Xã - Lâm Thao - Phú Thọ</p>
+                        </div>
+                    </div>
+
+                    <div class="family-card bride-family">
+                        <h3 class="family-title">Nhà Gái 🎀</h3>
+                        <div class="family-details">
+                            <p><strong>Ông:</strong> <span id="brideFatherName">Tạ Quang Huy</span></p>
+                            <p><strong>Bà:</strong> <span id="brideMotherName">Dương Thị Thúy</span></p>
+                            <p class="family-address" id="brideAddress">Khu 6 - Hà Lương - Hạ Hòa - Phú Thọ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="couple-names">
+                    Hữu Hoàng & Thanh Uyên
+                </div>
+                <div class="invitation-text">
+                    Trân trọng kính mời<br>
+                    <span class="guest-name" id="guestNameDisplay">Anh Tuấn</span><br>
+                    Tới dự bữa tiệc thân mật<br>
+                    Chung vui cùng gia đình chúng tôi
+                </div>
+
+                <div class="divider" style="width: 150px; height: 1px; background: #8b7355; margin: 40px auto;"></div>
+
+                <div class="event-time-info">
+                    <p style="margin-bottom: 10px;">VÀO LÚC</p>
+                    <p class="time-highlight" id="eventTimeDetail">11 GIỜ 00 NGÀY 28 THÁNG 12 NĂM 2025</p>
+                    <p class="lunar-date" id="lunarDate">(TỨC NGÀY 09 THÁNG 11 NĂM ẤT TỴ)</p>
+                    <p style="margin: 20px 0 5px 0;">TẠI</p>
+                    <p class="venue-highlight" id="venueDetail">NHÀ HÀNG SÔNG HỒNG THỦ ĐÔ</p>
+                    <p id="venueAddress">TỨ XÃ - LÂM THAO - PHÚ THỌ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details Section -->
+        <section class="event-details">
+            <div class="event-content">
+                <div class="event-title">Lễ Thành Hôn</div>
+                <div class="event-info">
+                    <strong>⏰ Vào lúc</strong>
+                    <div id="timeDisplay">10 giờ 30 phút</div>
+                    <div id="dateDisplay">Chủ Nhật, 28.12.2025</div>
+                    
+                    <strong>📍 Địa điểm</strong>
+                    <div id="venueDisplay">Nhà hàng Sông Hồng Thủ Đô, Tứ Xã, Lâm Thao, Phú Thọ</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section class="calendar-section">
+            <div class="calendar-content">
+                <div class="calendar-image">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800" alt="Wedding Photo">
+                </div>
+                <div class="calendar">
+                    <div class="calendar-header">Tháng 12 - 2025</div>
+                    <div class="calendar-grid">
+                        <div class="calendar-day header">CN</div>
+                        <div class="calendar-day header">T2</div>
+                        <div class="calendar-day header">T3</div>
+                        <div class="calendar-day header">T4</div>
+                        <div class="calendar-day header">T5</div>
+                        <div class="calendar-day header">T6</div>
+                        <div class="calendar-day header">T7</div>
+                        
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day">10</div>
+                        <div class="calendar-day">11</div>
+                        <div class="calendar-day">12</div>
+                        <div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div>
+                        <div class="calendar-day">15</div>
+                        <div class="calendar-day">16</div>
+                        <div class="calendar-day">17</div>
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day">19</div>
+                        <div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div>
+                        <div class="calendar-day">22</div>
+                        <div class="calendar-day">23</div>
+                        <div class="calendar-day">24</div>
+                        <div class="calendar-day">25</div>
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day special">28</div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day">30</div>
+                        <div class="calendar-day">31</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Section -->
+        <section class="rsvp">
+            <div class="rsvp-content">
+                <h2 class="rsvp-title">Xác Nhận Tham Dự</h2>
+                <div class="rsvp-form">
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScfW4MhYYpPlRTzSIh-tuvvSh4M3H5NfjpFdyjBYl8Vybglsg/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0" style="border-radius: 15px; background: white;">Đang tải…</iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/ojoZWGjJr6WTd9rx8" id="mapLinkBtn" class="map-link" target="_blank">
+                    📍 Xem Bản Đồ Đường Đi
+                </a>
+            </div>
+        </section>
+
+        <!-- Wishes Display Section - Now shows Google Form responses -->
+        <section class="wishes-section">
+            <h2 class="wishes-title">💝 Cảm Ơn Bạn Đã Gửi Lời Chúc</h2>
+            <div class="thank-you-message">
+                <p style="font-size: 1.3rem; color: #666; line-height: 1.8; text-align: center;">
+                    Lời chúc của bạn đã được ghi nhận thành công! ❤️<br>
+                    Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi.
+                </p>
+            </div>
+        </section>
+
+        <!-- Thank You Section -->
+        <section class="thankyou">
+            <div class="thankyou-content">
+                <div class="thankyou-text">Thank You!</div>
+                <div class="thankyou-subtitle">Hẹn gặp bạn trong ngày trọng đại của chúng tôi</div>
+            </div>
+        </section>
+
+        <!-- Music Control -->
+        <div class="music-control" onclick="toggleMusic()" title="Bật/Tắt nhạc">
+            <span class="music-icon">🎵</span>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a933bd7a5.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let musicPlaying = false;
+        const music = document.getElementById('bgMusic');
+        let wishes = [];
+
+        // Scroll animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Auto play music when scroll
+        let hasScrolled = false;
+        window.addEventListener('scroll', () => {
+            if (!hasScrolled && !musicPlaying) {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicPlaying = true;
+                document.querySelector('.music-control').classList.add('playing');
+                hasScrolled = true;
+            }
+        });
+
+        function toggleMusic() {
+            const musicControl = document.querySelector('.music-control');
+            if (musicPlaying) {
+                music.pause();
+                musicPlaying = false;
+                musicControl.classList.remove('playing');
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicPlaying = true;
+                musicControl.classList.add('playing');
+            }
+        }
+
+        function updateInvitation() {
+            // Family info
+            const groomFatherName = document.getElementById('groomFatherName').value;
+            const groomMotherName = document.getElementById('groomMotherName').value;
+            const groomAddress = document.getElementById('groomAddress').value;
+            const brideFatherName = document.getElementById('brideFatherName').value;
+            const brideMotherName = document.getElementById('brideMotherName').value;
+            const brideAddress = document.getElementById('brideAddress').value;
+            
+            // Guest and event info
+            const guestName = document.getElementById('guestName').value;
+            const weddingTime = document.getElementById('weddingTime').value;
+            const weddingDate = document.getElementById('weddingDate').value;
+            const eventTimeDetail = document.getElementById('eventTimeDetail').value;
+            const lunarDate = document.getElementById('lunarDate').value;
+            const weddingVenue = document.getElementById('weddingVenue').value;
+            const venueDetail = document.getElementById('venueDetail').value;
+            const venueAddress = document.getElementById('venueAddress').value;
+            const mapLink = document.getElementById('mapLink').value;
+
+            // Update family info display
+            document.querySelectorAll('#groomFatherName').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = groomFatherName;
+            });
+            document.querySelectorAll('#groomMotherName').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = groomMotherName;
+            });
+            document.querySelectorAll('#groomAddress').forEach(el => {
+                if (el.tagName !== 'TEXTAREA') el.textContent = groomAddress;
+            });
+            document.querySelectorAll('#brideFatherName').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = brideFatherName;
+            });
+            document.querySelectorAll('#brideMotherName').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = brideMotherName;
+            });
+            document.querySelectorAll('#brideAddress').forEach(el => {
+                if (el.tagName !== 'TEXTAREA') el.textContent = brideAddress;
+            });
+            
+            // Update event info display
+            document.getElementById('guestNameDisplay').textContent = guestName;
+            document.getElementById('timeDisplay').textContent = weddingTime;
+            document.getElementById('dateDisplay').textContent = weddingDate;
+            document.querySelectorAll('#eventTimeDetail').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = eventTimeDetail;
+            });
+            document.querySelectorAll('#lunarDate').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = lunarDate;
+            });
+            document.getElementById('venueDisplay').innerHTML = weddingVenue.replace(/\n/g, '<br>');
+            document.querySelectorAll('#venueDetail').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = venueDetail;
+            });
+            document.querySelectorAll('#venueAddress').forEach(el => {
+                if (el.tagName !== 'INPUT') el.textContent = venueAddress;
+            });
+            document.getElementById('mapLinkBtn').href = mapLink;
+
+            alert('✅ Thiệp đã được cập nhật!');
+        }
+
+        function toggleAdmin() {
+            const panel = document.querySelector('.admin-panel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Initialize
+        displayWishes();
+        document.getElementById('mapLinkBtn').href = 'https://maps.app.goo.gl/ojoZWGjJr6WTd9rx8';
+
+        function displayWishes() {
+            // This function is kept for compatibility but no longer displays wishes
+            // since we're using Google Forms now
+        }
+    </script>
+</body>
+</html>
